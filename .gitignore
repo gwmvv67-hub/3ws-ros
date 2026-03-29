@@ -1,0 +1,9 @@
+build/
+install/
+log/
+__pycache__/
+*.pyc
+.vscode/
+
+src/krb2026b_ros2/
+src/natto_library/

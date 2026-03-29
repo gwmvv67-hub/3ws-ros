@@ -1,0 +1,163 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="otiss_robot">
+
+  <xacro:property name="mesh_scale" value="0.001 0.001 0.001"/>
+
+  <xacro:property name="base_visual_z" value="0.011"/>
+
+  <!-- base_link 原点 → 各ステア軸中心 -->
+  <xacro:property name="unit_0_x" value="-0.192500000"/>
+  <xacro:property name="unit_0_y" value="0.0"/>
+  <xacro:property name="unit_0_z" value="0.0"/>
+
+  <xacro:property name="unit_1_x" value="0.096023425484"/>
+  <xacro:property name="unit_1_y" value="-0.166391766630"/>
+  <xacro:property name="unit_1_z" value="0.0"/>
+
+  <xacro:property name="unit_2_x" value="0.096023425484"/>
+  <xacro:property name="unit_2_y" value="0.166391766630"/>
+  <xacro:property name="unit_2_z" value="0.0"/>
+
+  <!-- ステア軸中心 → ホイール軸中心 -->
+  <xacro:property name="wheel_dx" value="0.0"/>
+  <xacro:property name="wheel_dy" value="0.0"/>
+  <xacro:property name="wheel_dz" value="0.025"/>
+
+  <!-- いったん 0。見た目の向きが違えばここだけ直す -->
+  <xacro:property name="yaw_0" value="0.0"/>
+  <xacro:property name="yaw_1" value="0.0"/>
+  <xacro:property name="yaw_2" value="0.0"/>
+
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 ${base_visual_z}" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://otiss_description/meshes/base_link.stl" scale="${mesh_scale}"/>
+      </geometry>
+      <material name="base_gray">
+        <color rgba="0.8 0.8 0.8 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- unit_0 -->
+  <link name="steer_0">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://otiss_description/meshes/steer_unit.stl" scale="${mesh_scale}"/>
+      </geometry>
+      <material name="steer_red">
+        <color rgba="0.9 0.2 0.2 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="steer_joint_0" type="revolute">
+    <parent link="base_link"/>
+    <child link="steer_0"/>
+    <origin xyz="${unit_0_x} ${unit_0_y} ${unit_0_z}" rpy="0 0 ${yaw_0}"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="10" velocity="10"/>
+  </joint>
+
+  <link name="wheel_0">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://otiss_description/meshes/wheel.stl" scale="${mesh_scale}"/>
+      </geometry>
+      <material name="wheel_blue">
+        <color rgba="0.2 0.4 0.9 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="wheel_joint_0" type="continuous">
+    <parent link="steer_0"/>
+    <child link="wheel_0"/>
+    <origin xyz="${wheel_dx} ${wheel_dy} ${wheel_dz}" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+  </joint>
+
+  <!-- unit_1 -->
+  <link name="steer_1">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://otiss_description/meshes/steer_unit.stl" scale="${mesh_scale}"/>
+      </geometry>
+      <material name="steer_green">
+        <color rgba="0.2 0.9 0.2 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="steer_joint_1" type="revolute">
+    <parent link="base_link"/>
+    <child link="steer_1"/>
+    <origin xyz="${unit_1_x} ${unit_1_y} ${unit_1_z}" rpy="0 0 ${yaw_1}"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="10" velocity="10"/>
+  </joint>
+
+  <link name="wheel_1">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://otiss_description/meshes/wheel.stl" scale="${mesh_scale}"/>
+      </geometry>
+      <material name="wheel_blue">
+        <color rgba="0.2 0.4 0.9 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="wheel_joint_1" type="continuous">
+    <parent link="steer_1"/>
+    <child link="wheel_1"/>
+    <origin xyz="${wheel_dx} ${wheel_dy} ${wheel_dz}" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+  </joint>
+
+  <!-- unit_2 -->
+  <link name="steer_2">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://otiss_description/meshes/steer_unit.stl" scale="${mesh_scale}"/>
+      </geometry>
+      <material name="steer_yellow">
+        <color rgba="0.9 0.9 0.2 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="steer_joint_2" type="revolute">
+    <parent link="base_link"/>
+    <child link="steer_2"/>
+    <origin xyz="${unit_2_x} ${unit_2_y} ${unit_2_z}" rpy="0 0 ${yaw_2}"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="10" velocity="10"/>
+  </joint>
+
+  <link name="wheel_2">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://otiss_description/meshes/wheel.stl" scale="${mesh_scale}"/>
+      </geometry>
+      <material name="wheel_blue">
+        <color rgba="0.2 0.4 0.9 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="wheel_joint_2" type="continuous">
+    <parent link="steer_2"/>
+    <child link="wheel_2"/>
+    <origin xyz="${wheel_dx} ${wheel_dy} ${wheel_dz}" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+  </joint>
+
+</robot>
